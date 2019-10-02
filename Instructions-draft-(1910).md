@@ -12,11 +12,11 @@ You are also recommended to perform sufficient testing, as your program often be
 
 In order to complete this project, please follow the steps as follows:
 
-1. Kit Checkout
-2. Environment Set Up
-3. Writing and testing your solutions
-4. Assessment
-5. Kit Return
+1. [Kit checkout](#1-kit-checkout)
+2. [Environment set up](#2-environment-set-up)
+3. [Writing and testing your solutions](#3-writing-and-testing-your-solutions)
+4. [Assessment](#4-assessment)
+5. [Kit return](#5-kit-return)
 
 ## 1. Kit Checkout
 
@@ -273,7 +273,7 @@ Submit your programs for all tasks by the deadline specified on Source Academy. 
 
 As part of the submission process, you will be required to demonstrate your robot in front of your Avenger. This will be done during _during Week 8 Studio (7 October or 8 October)_. The Avenger will update and finalize your grade after the completion of your demo. The tracks for task 3 and 4 will be available for demo purposes outside SR1 over the period of this mission.
 
-## 5. Kit Return
+## 5. Kit return
 
 The robot should be returned _during Week 10 Studio (21 October or 22 October)_. (This may change; please look out for any announcements on this.)
 
