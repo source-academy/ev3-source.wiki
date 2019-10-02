@@ -225,9 +225,9 @@ Note: `ev3_runForDistance` and `ev3_runForTime` work by sending instructions to 
 Color sensor:
 
 - `ev3_colorSensor()`: returns the connected color sensor.
-- `ev3_colorSensorRed(colorSensor)`: returns the red value read from the `colorSensor`, it's a number within the range of 0 to 1020.
-- `ev3_colorSensorGreen(colorSensor)`: returns the green value read from the `colorSensor`, it's a number within the range of 0 to 1020.
-- `ev3_colorSensorBlue(colorSensor)`: returns the blue value read from the `colorSensor`, it's a number within the range of 0 to 1020.
+- `ev3_colorSensorRed(colorSensor)`: returns the red value read from the `colorSensor` which is a number within the range of 0 to 1020.
+- `ev3_colorSensorGreen(colorSensor)`: returns the green value read from the `colorSensor` which is a number within the range of 0 to 1020.
+- `ev3_colorSensorBlue(colorSensor)`: returns the blue value read from the `colorSensor` which is a number within the range of 0 to 1020.
 - `ev3_reflectedLightIntensity(colorSensor)`: return the percentage of the reflected light intensity.
 
 Touch Sensor
