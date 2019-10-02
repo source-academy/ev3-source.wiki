@@ -26,7 +26,7 @@ On Thursday, 3 Oct 2019, instead of Reflection sessions, you will get started on
 
 * Form a Telegram robot group for your robot team and include your Avenger in the group.
 * Pick up the kit tomorrow between 10am and 5pm from the Fabrication Lab in COM2-04-23 (Level 4).
-* Follow the instructions here to get your robot to move: https://piazza.com/nus.edu.sg/fall2019/cs1101s/resources
+* Follow the instructions below to get your robot to move.
 * Post evidence in your Telegram robot group to get Reflection attendance taken by your Avenger. There is no Reflection session meeting this week. You can meet your robot team anywhere tomorrow, including in cyberspace.
 
 ## 2. Environment Set Up
@@ -138,7 +138,7 @@ To program on the EV3, we will be using the SSH protocol to remotely access the 
 
 ### How to connect
 
-The EV3 can be connected via a Bluetooth, Wi-Fi or wired connection. However, we have had most success on the **wired connection** and we highly recommend connecting via the USB wire provided in your kit.
+The EV3 can be connected via a Bluetooth or wired connection. However, we have had most success on the **wired connection** and we highly recommend connecting via the USB wire provided in your kit.
 
 To connect to your EV3 via the USB wire provided, you can follow the instructions from [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/). The key is to run
 
@@ -162,6 +162,7 @@ For Mac user, if you are running El Capitan (OS X 10.11) or higher, you might no
 ### How to write programs
 
 The first thing you need to do after successfully connecting to EV3 is to copy the library files into the system. Download and unzip the library files from [here](https://s3-ap-southeast-1.amazonaws.com/mission-assets/missions/M7_node_modules.zip) and run
+
 ```bash
 scp -r path/to/your/unzipped/folder robot@ev3dev.local:./
 ```
@@ -262,8 +263,8 @@ As part of the submission process, you will be required to demonstrate your robo
 
 ## 5. Kit Return
 
-The robot should be returned _during Week 10 Studio (22 October or 23 October)_. Please make sure all parts in the inventory list are present in the box, and that you haven't lost anything! You will be asked to do an inventory check before the return.
+The robot should be returned _during Week 10 Studio (21 October or 22 October)_. (This may change; please look out for any announcements on this.)
 
-**Also, make sure you have erased all the data on the SD card. To make it easier, you should just format the card.**
+Please make sure all parts in the inventory list are present in the box. You will be asked to do an inventory check before the return. To make this easier, please arrange the parts into the parts organiser in each box according to the diagram on the cardboard cover. **Also, make sure you have erased all the data on the SD card. To make it easier, you should just format the card.**
 
 Have fun!
