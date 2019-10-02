@@ -160,9 +160,9 @@ If that does not work, try
 ssh robot@192.168.0.1
 ```
 
-where `192.168.0.1` is the address shown at the top left of the EV3.
+where `192.168.0.1` is the address shown at the top-left of the EV3.
 
-If you are on Linux or macOS, you should have an SSH client already installed. Windows 10 includes an SSH client from version 1803 onwards. On older versions of Windows, you can use other SSH clients like [PuTTY](http://www.putty.org/). The username is `robot`, and the hostname is `ev3dev.local`, or the IP address shown on the top left of the device screen, if that does not work.
+If you are on Linux or macOS, you should have an SSH client already installed. Windows 10 includes an SSH client from version 1803 onwards. On older versions of Windows, you can use other SSH clients like [PuTTY](http://www.putty.org/). The username is `robot`, and the hostname is `ev3dev.local`, or the IP address shown on the top-left of the EV3 screen, if that does not work.
 
 #### Troubleshooting
 
