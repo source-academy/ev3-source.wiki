@@ -45,84 +45,7 @@ Download the Source Academy's customised ev3dev image from [here](https://github
 
 Follow [this section &#40;"Flash the SD card"&#41; on the ev3dev site](https://www.ev3dev.org/docs/getting-started/#step-2-flash-the-sd-card).
 
-##### Windows
-
-- Download the Win32DiskImager software from [Sourceforge](https://sourceforge.net/projects/win32diskimager/files/Archive/Win32DiskImager-1.0.0-binary.zip/download).
-- You should get a zip file named "Win32DiskImager-1.0.0-binary.zip".
-- Unzip it and now you have a new folder called "Win32DiskImager-1.0.0-binary".
-- If your computer has a slot for micro SD cards, insert the card. If not, insert the card into an SD card reader, then connect the reader to your computer.
-- Run the file named **Win32DiskImager.exe** (in Windows Vista and higher, you may need to right-click this file and choose "Run as administrator").
-- If the micro SD card (Device) you are using is not found automatically, then click on the drop down box on the right and select the micro SD card letter you just plugged in (e.g. [H:]).
-- Be careful to select the correct drive; if you get the wrong one, you can destroy your data on your computer’s hard disk!
-- In the Image File box, choose the `.img` file that you downloaded and click "Write". _Note: if a warning message appears, click YES._
-- Your microSD card is ready to be used.
-
-_Instructions adapted from [udoo](https://www.udoo.org/docs-neo/Getting_Started/Create_a_bootable_MicroSD_card_for_UDOO_Neo.html)_
-
-##### macOS
-
-For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to the Linux instructions to format your microSD card using the command line.
-
-##### Linux
-
-0.  Unzip the `ev3-source.img.zip` downloaded earlier to get `ev3-source.img`.
-
-        $ unzip ev3-source.img.zip
-        Archive:  ev3-source.img.zip
-          inflating: ev3-source.img
-
-1.  Make sure that you SD card is **unplugged**. Then run `df`. You should see
-    something like this:
-
-        $ df -h
-        Filesystem      Size  Used Avail Use% Mounted on
-        /dev/sda1       119G   79G   34G  70% /
-        none            4.0K     0  4.0K   0% /sys/fs/cgroup
-        udev            7.8G   12K  7.8G   1% /dev
-        tmpfs           1.6G  1.1M  1.6G   1% /run
-        none            5.0M     0  5.0M   0% /run/lock
-        none            7.9G  1.5M  7.9G   1% /run/shm
-        none            100M  3.7M   97M   4% /run/user
-
-2.  Now insert you SD card and run `df` again. See the new entry (`/dev/sdb1`)?
-    That is your SD card. `sdb` is the actual device name and `1` is the
-    partition number. Your actual device may be named something different.
-
-        $ df -h
-        Filesystem      Size  Used Avail Use% Mounted on
-        /dev/sda1       119G   79G   34G  70% /
-        none            4.0K     0  4.0K   0% /sys/fs/cgroup
-        udev            7.8G   12K  7.8G   1% /dev
-        tmpfs           1.6G  1.1M  1.6G   1% /run
-        none            5.0M     0  5.0M   0% /run/lock
-        none            7.9G  1.5M  7.9G   1% /run/shm
-        none            100M  3.7M   97M   4% /run/user
-        /dev/sdb1       2.0G  0.0G  2.0G   0% /media/user/LABEL
-
-3.  Unmount your SD card. If it has more than one partition, you will need to
-    do this for each partition.
-
-        $ sudo umount /dev/sdb1
-
-4.  This is the dangerous part. If you pick the wrong device, you could wipe
-    out your hard drive, so BE CAREFUL!! When specifying the device, don't
-    include the partition number.
-
-    In this example we downloaded the compressed disk image file to
-    `~/Downloads/` and our SD card is `/dev/sdb`. Adjust these values as
-    needed. This will take a while.
-
-        $ sudo dd if=~/Downloads/ev3-source.img of=/dev/sdb bs=4M oflag=direct status=progress
-        [sudo] password for user:
-
-5.  When copying the image file has completed, run
-
-        $ sync
-
-    to make sure any cached disk writes have completed. Once `sync` is finished,
-    it is safe to remove the SD card.
-
-Adapted from [the ev3dev website](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/).
+If this does not work, try our [alternative instructions at the end of the page](#appendix-alternative-flashing-instructions).
 
 ### Software setup
 
@@ -285,3 +208,84 @@ The robot should be returned _during Week 10 Studio (21 October or 22 October)_.
 Please make sure all parts in the inventory list are present in the box. You will be asked to do an inventory check before the return. To make this easier, please arrange the parts into the parts organiser in each box according to the diagram on the cardboard cover. **Also, make sure you have erased all the data on the SD card. To make it easier, you should just format the card.**
 
 Have fun!
+
+## Appendix: Alternative flashing instructions
+
+### Windows
+
+- Download the Win32DiskImager software from [Sourceforge](https://sourceforge.net/projects/win32diskimager/files/Archive/Win32DiskImager-1.0.0-binary.zip/download).
+- You should get a zip file named "Win32DiskImager-1.0.0-binary.zip".
+- Unzip it and now you have a new folder called "Win32DiskImager-1.0.0-binary".
+- If your computer has a slot for micro SD cards, insert the card. If not, insert the card into an SD card reader, then connect the reader to your computer.
+- Run the file named **Win32DiskImager.exe** (in Windows Vista and higher, you may need to right-click this file and choose "Run as administrator").
+- If the micro SD card (Device) you are using is not found automatically, then click on the drop down box on the right and select the micro SD card letter you just plugged in (e.g. [H:]).
+- Be careful to select the correct drive; if you get the wrong one, you can destroy your data on your computer’s hard disk!
+- In the Image File box, choose the `.img` file that you downloaded and click "Write". _Note: if a warning message appears, click YES._
+- Your microSD card is ready to be used.
+
+_Instructions adapted from [udoo](https://www.udoo.org/docs-neo/Getting_Started/Create_a_bootable_MicroSD_card_for_UDOO_Neo.html)_
+
+### macOS
+
+For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to the Linux instructions to format your microSD card using the command line.
+
+### Linux
+
+0.  Unzip the `ev3-source.img.zip` downloaded earlier to get `ev3-source.img`.
+
+        $ unzip ev3-source.img.zip
+        Archive:  ev3-source.img.zip
+          inflating: ev3-source.img
+
+1.  Make sure that you SD card is **unplugged**. Then run `df`. You should see
+    something like this:
+
+        $ df -h
+        Filesystem      Size  Used Avail Use% Mounted on
+        /dev/sda1       119G   79G   34G  70% /
+        none            4.0K     0  4.0K   0% /sys/fs/cgroup
+        udev            7.8G   12K  7.8G   1% /dev
+        tmpfs           1.6G  1.1M  1.6G   1% /run
+        none            5.0M     0  5.0M   0% /run/lock
+        none            7.9G  1.5M  7.9G   1% /run/shm
+        none            100M  3.7M   97M   4% /run/user
+
+2.  Now insert you SD card and run `df` again. See the new entry (`/dev/sdb1`)?
+    That is your SD card. `sdb` is the actual device name and `1` is the
+    partition number. Your actual device may be named something different.
+
+        $ df -h
+        Filesystem      Size  Used Avail Use% Mounted on
+        /dev/sda1       119G   79G   34G  70% /
+        none            4.0K     0  4.0K   0% /sys/fs/cgroup
+        udev            7.8G   12K  7.8G   1% /dev
+        tmpfs           1.6G  1.1M  1.6G   1% /run
+        none            5.0M     0  5.0M   0% /run/lock
+        none            7.9G  1.5M  7.9G   1% /run/shm
+        none            100M  3.7M   97M   4% /run/user
+        /dev/sdb1       2.0G  0.0G  2.0G   0% /media/user/LABEL
+
+3.  Unmount your SD card. If it has more than one partition, you will need to
+    do this for each partition.
+
+        $ sudo umount /dev/sdb1
+
+4.  This is the dangerous part. If you pick the wrong device, you could wipe
+    out your hard drive, so BE CAREFUL!! When specifying the device, don't
+    include the partition number.
+
+    In this example we downloaded the compressed disk image file to
+    `~/Downloads/` and our SD card is `/dev/sdb`. Adjust these values as
+    needed. This will take a while.
+
+        $ sudo dd if=~/Downloads/ev3-source.img of=/dev/sdb bs=4M oflag=direct status=progress
+        [sudo] password for user:
+
+5.  When copying the image file has completed, run
+
+        $ sync
+
+    to make sure any cached disk writes have completed. Once `sync` is finished,
+    it is safe to remove the SD card.
+
+Adapted from [the ev3dev website](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/).
