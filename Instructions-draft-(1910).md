@@ -20,7 +20,14 @@ In order to complete this project, please follow the steps as follows:
 
 ## 1. Kit Checkout
 
-Only one robot kit will be loaned to each group. Each robot kit consists of two boxes, one basic set and one extension set. The robot kit will be distributed to your group by your Avenger _during Week 7 Studio (1 October or 2 October)_.
+Only one robot kit will be loaned to each group. Each robot kit consists of two boxes, one basic set and one extension set.
+
+On Thursday, 3 Oct 2019, instead of Reflection sessions, you will get started on robotics:
+
+* Form a Telegram robot group for your robot team and include your Avenger in the group.
+* Pick up the kit tomorrow between 10am and 5pm from the Fabrication Lab in COM2-04-23 (Level 4).
+* Follow the instructions here to get your robot to move: https://piazza.com/nus.edu.sg/fall2019/cs1101s/resources
+* Post evidence in your Telegram robot group to get Reflection attendance taken by your Avenger. There is no Reflection session meeting this week. You can meet your robot team anywhere tomorrow, including in cyberspace.
 
 ## 2. Environment Set Up
 
@@ -32,33 +39,92 @@ For the mission, it must be a robot that your group has built. Sharing of the sa
 
 #### Installing the ev3dev Image
 
-Download the `ev3dev` image from [the official website](http://www.ev3dev.org/downloads/). You should select the image for "LEGO Mindstorms ev3". There may be multiple versions available, however, there is no major difference in the context of this mission. Then, use an image burner of your choice to install the image onto the microSD card issued. You will require a microSD card reader for this. The instructions for each operating system is as follows:
+Download the `ev3dev` image from [here (TODO)](#). Then, use an image burner of your choice to install the image onto the microSD card issued. You will require a microSD card reader for this. The instructions for each operating system are as follows:
+
+##### Cross-platform
+
+Follow [this section &#40;"Flash the SD card"&#41; on the ev3dev site](https://www.ev3dev.org/docs/getting-started/#step-2-flash-the-sd-card).
 
 ##### Windows
 
 - Download the Win32DiskImager software from [Source Forge](https://sourceforge.net/projects/win32diskimager/files/Archive/Win32DiskImager-1.0.0-binary.zip/download).
 - You should get a zip file named "Win32DiskImager-1.0.0-binary.zip".
-- Unzip it and now you have a new folder called â€œWin32DiskImager-1.0.0-binaryâ€.
+- Unzip it and now you have a new folder called "Win32DiskImager-1.0.0-binary".
 - If your computer has a slot for micro SD cards, insert the card. If not, insert the card into an SD card reader, then connect the reader to your computer.
-- Run the file named **Win32DiskImager.exe** (in Windows Vista and higher, you may need to right-click this file and choose â€œRun as administratorâ€).
-- If the micro SD card (Device) you are using is not found automatically, then click on the drop down box on the right and select the micro SD card letter you just plugged in (e.g. [H:]). _Note: must be formatted in FAT32!_
-- Be careful to select the correct drive; if you get the wrong one, you can destroy your data on your computerâ€™s hard disk!
-- In the Image File box, choose the `.img` file that you downloaded and click â€œWriteâ€. _Note: if a warning message appears, click YES._
+- Run the file named **Win32DiskImager.exe** (in Windows Vista and higher, you may need to right-click this file and choose "Run as administrator").
+- If the micro SD card (Device) you are using is not found automatically, then click on the drop down box on the right and select the micro SD card letter you just plugged in (e.g. [H:]).
+- Be careful to select the correct drive; if you get the wrong one, you can destroy your data on your computer’s hard disk!
+- In the Image File box, choose the `.img` file that you downloaded and click "Write". _Note: if a warning message appears, click YES._
 - Your microSD card is ready to be used.
 
 _Instructions adapted from [udoo](https://www.udoo.org/docs-neo/Getting_Started/Create_a_bootable_MicroSD_card_for_UDOO_Neo.html)_
 
-##### Mac
+##### macOS
 
-For Mac users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to the Linux instructions to format your microSD card using the command line.
+For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to the Linux instructions to format your microSD card using the command line.
 
 ##### Linux
 
-Follow this [link](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/) for command line instructions to write the image above into the microSD card issued.
+0.  Unzip the `ev3-source.img.zip` downloaded earlier to get `ev3-source.img`.
+
+        $ unzip ev3-source.img.zip
+
+1.  Make sure that you SD card is **unplugged**. Then run `df`. You should see
+    something like this:
+
+        $ df -h
+        Filesystem      Size  Used Avail Use% Mounted on
+        /dev/sda1       119G   79G   34G  70% /
+        none            4.0K     0  4.0K   0% /sys/fs/cgroup
+        udev            7.8G   12K  7.8G   1% /dev
+        tmpfs           1.6G  1.1M  1.6G   1% /run
+        none            5.0M     0  5.0M   0% /run/lock
+        none            7.9G  1.5M  7.9G   1% /run/shm
+        none            100M  3.7M   97M   4% /run/user
+
+2.  Now insert you SD card and run `df` again. See the new entry (`/dev/sdb1`)?
+    That is your SD card. `sdb` is the actual device name and `1` is the
+    partition number. Your actual device may be named something different.
+
+        $ df -h
+        Filesystem      Size  Used Avail Use% Mounted on
+        /dev/sda1       119G   79G   34G  70% /
+        none            4.0K     0  4.0K   0% /sys/fs/cgroup
+        udev            7.8G   12K  7.8G   1% /dev
+        tmpfs           1.6G  1.1M  1.6G   1% /run
+        none            5.0M     0  5.0M   0% /run/lock
+        none            7.9G  1.5M  7.9G   1% /run/shm
+        none            100M  3.7M   97M   4% /run/user
+        /dev/sdb1       2.0G  0.0G  2.0G   0% /media/user/LABEL
+
+3.  Unmount your SD card. If it has more than one partition, you will need to
+    do this for each partition.
+
+        $ sudo umount /dev/sdb1
+
+4.  This is the dangerous part. If you pick the wrong device, you could wipe
+    out your hard drive, so BE CAREFUL!! When specifying the device, don't
+    include the partition number.
+
+    In this example we downloaded the compressed disk image file to
+    `~/Downloads/` and our SD card is `/dev/sdb`. Adjust these values as
+    needed. This will take a while.
+
+        $ sudo dd if=~/Downloads/ev3-source.img of=/dev/sdb bs=4M oflag=direct status=progress
+        [sudo] password for user:
+
+5.  When copying the image file has completed, run...
+
+        $ sync
+
+    ... to make sure any cached disk writes have completed. Once `sync` is finished,
+    it is safe to remove the SD card.
+
+Adapted from [the ev3dev website](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/).
 
 ### Software Setup
 
-The environment that we have installed in the microSD card is a Linux distribution from a project called [ev3dev](http://www.ev3dev.org/). You can find out more about it from [the official website](http://www.ev3dev.org/). Your solutions will be run in the [NodeJs](https://nodejs.org/) environment running in ev3dev. Your microSD card has already been formatted with the distro that includes `ev3dev-lang-js`, which supports Source Â§2, including the list library and the `ev3_XXX` functions listed in the Section "Source Language" below.
+The environment that we have installed in the microSD card is a Linux distribution from a project called [ev3dev](http://www.ev3dev.org/). You can find out more about it from [the official website](http://www.ev3dev.org/). Your solutions will be run in Source running on the [NodeJS](https://nodejs.org/) environment running in ev3dev. Your microSD card has already been formatted with the distro that includes `ev3dev-lang-js`, which supports Source §3, including the list and streams library and the `ev3_XXX` functions listed in the Section "Source Language" below.
 
 This is what you should see when the EV3 has booted up with the MicroSD card inserted.
 
@@ -75,16 +141,23 @@ To program on the EV3, we will be using the SSH protocol to remotely access the 
 The EV3 can be connected via a Bluetooth, Wi-Fi or wired connection. However, we have had most success on the **wired connection** and we highly recommend connecting via the USB wire provided in your kit.
 
 To connect to your EV3 via the USB wire provided, you can follow the instructions from [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/). The key is to run
+
 ```bash
 ssh robot@ev3dev.local
 ```
 successfully so that you are connected to your EV3. Enter your password when prompted. The default password is `maker`.
 
+If that does not work, try
+
+```bash
+ssh robot@192.168.0.1
+```
+
 You can also use other SSH clients like [PuTTY](http://www.putty.org/).
 
 #### Troubleshooting
 
-For Mac user, if you are running El Capitan (OS X 10.11) or higher, you might not see â€˜CDC Composite Gadgetâ€™ in the interfaces list from network configuration. You can try to connect via bluetooth instead. Tutorial can be found [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-bluetooth/).
+For Mac user, if you are running El Capitan (OS X 10.11) or higher, you might not see ‘CDC Composite Gadget’ in the interfaces list from network configuration. You can try to connect via bluetooth instead. Tutorial can be found [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-bluetooth/).
 
 ### How to write programs
 
@@ -94,20 +167,9 @@ scp -r path/to/your/unzipped/folder robot@ev3dev.local:./
 ```
 You can also use other scp clients like [WinSCP](https://winscp.net/eng/download.php).
 
-Remember to put these 2 lines at the top of your program
-```javascript
-#!/usr/bin/env node
-require('./node_modules/ev3_source.js');
-```
-
 To run a script that you have written, execute
 ```
-node path/to/file.js
-```
-
-To make it executable from your EV3 file browser, `chmod` the file by running
-```
-chmod +x path/to/file.js
+source3 path/to/file.js
 ```
 
 You should now be able to execute it directly from EV3.
@@ -115,10 +177,8 @@ You should now be able to execute it directly from EV3.
 ### Examples
 
 #### example1.js
-```javascript
-#!/usr/bin/env node
-require('./node_modules/ev3_source.js');
 
+```javascript
 const motorA = ev3_motorA();
 const motorB = ev3_motorB();
 
@@ -135,10 +195,8 @@ ev3_runForDistance(motorB, -2000, 100);
 ```
 
 #### example2.js
-```
-#!/usr/bin/env node
-require('./node_modules/ev3_source.js');
 
+```
 const color = ev3_colorSensor();
 if (ev3_reflectedLightIntensity(color) > 20) {
 	// Do something
@@ -149,9 +207,10 @@ if (ev3_reflectedLightIntensity(color) > 20) {
 
 ### Source Language
 
-The language for this mission is Source Â§2 (including the list library) plus the following functions from `ev3`. You may use the listing below as reference when you are working on this mission:
+The language for this mission is Source §3 (including the list and streams library) plus the following functions from `ev3`. You may use the listing below as reference when you are working on this mission:
 
 Motors:
+
 - `ev3_motorA()`: returns the motor connected to the port A.
 - `ev3_motorB()`: returns the motor connected to the port B.
 - `ev3_motorC()`: returns the motor connected to the port C.
@@ -161,6 +220,7 @@ Motors:
 - `ev3_stop(motor)`: cause the motor (which you get from the previous functions) to stop rotating.
 
 Color sensor:
+
 - `ev3_colorSensor()`: returns the connected color sensor.
 - `ev3_colorSensorRed(colorSensor)`: returns the red value read from the `colorSensor`, it's a number within the range of 0 to 1020.
 - `ev3_colorSensorGreen(colorSensor)`: returns the green value read from the `colorSensor`, it's a number within the range of 0 to 1020.
@@ -168,19 +228,23 @@ Color sensor:
 - `ev3_reflectedLightIntensity(colorSensor)`: return the percentage of the reflected light intensity.
 
 Touch Sensor
+
 - `ev3_touchSensor1()`: returns the touch sensor connected to the port 1.
 - `ev3_touchSensor2()`: returns the touch sensor connected to the port 2.
 - `ev3_touchSensorPressed(touchSensor)`: returns a value based on the amount of pressure detected by the touch sensor.
 
 Ultrasonic Sensor
+
 - `ev3_ultrasonicSensor()`: returns the connected ultrasonic sensor.
 - `ev3_ultrasonicSensorDistance(ultrasonicSensor)`: returns the distance between the sensor and an object in centimeters (cm).
 
 Gyro Sensor
+
 - `ev3_gyroSensor()`: returns the connected gyro sensor.
 - `ev3_gyroSensorRate(gyroSensor)`: Returns the value of the gyro sensor.
 
 Miscellaneous
+
 - `ev3_pause(time)`: Pauses the program for a specified amount of time in milliseconds.
 - `ev3_runUntil(terminatingCondition, task)`: repeatedly executes `task()` until `terminatingCondition()` is satisfied, note that both of the two arguments are **functions**.
 
@@ -188,18 +252,18 @@ Part of the fun is learning how to troubleshoot. If you have difficulties, start
 
 ## 4. Assessment
 
-Once you have built your robot, you will need to test it to make sure that it works. This mission consists of **four** tasks, which will prepare your team for the climax of this series of assignments: the Sumobot contest!
+Once you have built your robot, you will need to test it to make sure that it works. This mission consists of **four** tasks, which will prepare your team for the climax of this series of assignments: the Sumobot contest! Refer to the Mission on Source Academy for the tasks.
 
 ### Submission
 
-Submit your programs for all tasks by the deadline specified on Source Academy. Only one member of the team needs to upload the program, as stated before.
+Submit your programs for all tasks by the deadline specified on Source Academy. Only one member of the team needs to upload the program. All other members should still submit the mission, however, so that your Avenger can assign you the grade.
 
-As part of the submission process, you will be required to demonstrate your robot in front of your Avenger as well. This will be done during _during Week 8 Studio (8 October or 9 October)_. The Avenger will update and finalize your grade after the completion of your demo. The tracks for task 3 and 4 will be available for demo purposes outside SR1 over the period of this mission.
+As part of the submission process, you will be required to demonstrate your robot in front of your Avenger. This will be done during _during Week 8 Studio (7 October or 8 October)_. The Avenger will update and finalize your grade after the completion of your demo. The tracks for task 3 and 4 will be available for demo purposes outside SR1 over the period of this mission.
 
 ## 5. Kit Return
 
 The robot should be returned _during Week 10 Studio (22 October or 23 October)_. Please make sure all parts in the inventory list are present in the box, and that you haven't lost anything! You will be asked to do an inventory check before the return.
 
-**Also, make sure you have erased all the data on the SD card. To make it easier, you should just format the card.** Marks will be deducted if you do not erase data on your SD card.
+**Also, make sure you have erased all the data on the SD card. To make it easier, you should just format the card.**
 
 Have fun!
