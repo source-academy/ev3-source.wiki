@@ -178,7 +178,7 @@ scp myprogram.js robot@ev3dev.local
 
 You can also use other SCP clients like [WinSCP](https://winscp.net/eng/download.php).
 
-Alternatively, you can just use `nano` or `vi` via SSH on the EV3 itself. Be sure to keep frequent backups, though.
+Alternatively, you can just use `nano` or `vim` via SSH on the EV3 itself. Be sure to keep frequent backups, though.
 
 To run a program that you have written, execute
 
