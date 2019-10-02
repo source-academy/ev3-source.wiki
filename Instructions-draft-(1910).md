@@ -205,7 +205,7 @@ ev3_runForDistance(motorB, -2000, 100);
 
 #### example2.js
 
-```
+```jsx
 const color = ev3_colorSensor();
 if (ev3_reflectedLightIntensity(color) > 20) {
     // Do something
