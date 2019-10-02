@@ -220,6 +220,8 @@ Motors:
 - `ev3_runForTime(motor, time, speed)`: causes the motor (which you get from the previous functions) to rotate at the specified speed for a specific duration (in milliseconds). The speed is measured in tacho counts per second.
 - `ev3_stop(motor)`: cause the motor (which you get from the previous functions) to stop rotating.
 
+Note: `ev3_runForDistance` and `ev3_runForTime` work by sending instructions to the motors. They will return almost immediately, without waiting for the motor to actually run for the specified time or distance. If you wish to wait, use `ev3_pause`, documented below.
+
 Color sensor:
 
 - `ev3_colorSensor()`: returns the connected color sensor.
