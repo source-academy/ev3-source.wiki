@@ -39,7 +39,7 @@ For the mission, it must be a robot that your group has built. Sharing of the sa
 
 #### Installing the ev3dev image
 
-Download the `ev3dev` image from [here (TODO)](#). Then, use an image burner of your choice to install the image onto the microSD card issued. You will require a microSD card reader for this. The instructions for each operating system are as follows:
+Download the Source Academy's customised ev3dev image from [here](https://github.com/source-academy/ev3-source/releases/download/v0a/ev3-source.img.zip). Then, use an image burner of your choice to install the image onto the microSD card issued. You will require a microSD card reader for this. The instructions for each operating system are as follows:
 
 ##### Cross-platform
 
