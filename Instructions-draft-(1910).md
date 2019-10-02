@@ -27,7 +27,7 @@ On Thursday, 3 Oct 2019, instead of Reflection sessions, you will get started on
 * Form a Telegram robot group for your robot team and include your Avenger in the group.
 * Pick up the kit tomorrow between 10am and 5pm from the Fabrication Lab in COM2-04-23 (Level 4).
 * Follow the instructions below to get your robot to move.
-* Post evidence in your Telegram robot group to get Reflection attendance taken by your Avenger. There is no Reflection session meeting this week. You can meet your robot team anywhere tomorrow, including in cyberspace.
+* Post evidence in your Telegram robot group to get Reflection attendance taken by your Avenger. There is no Reflection session meeting on 3 Oct 2019. You can meet your robot team anywhere, including in cyberspace.
 
 ## 2. Environment Set Up
 
@@ -47,7 +47,7 @@ Follow [this section &#40;"Flash the SD card"&#41; on the ev3dev site](https://w
 
 ##### Windows
 
-- Download the Win32DiskImager software from [Source Forge](https://sourceforge.net/projects/win32diskimager/files/Archive/Win32DiskImager-1.0.0-binary.zip/download).
+- Download the Win32DiskImager software from [Sourceforge](https://sourceforge.net/projects/win32diskimager/files/Archive/Win32DiskImager-1.0.0-binary.zip/download).
 - You should get a zip file named "Win32DiskImager-1.0.0-binary.zip".
 - Unzip it and now you have a new folder called "Win32DiskImager-1.0.0-binary".
 - If your computer has a slot for micro SD cards, insert the card. If not, insert the card into an SD card reader, then connect the reader to your computer.
@@ -68,6 +68,8 @@ For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to 
 0.  Unzip the `ev3-source.img.zip` downloaded earlier to get `ev3-source.img`.
 
         $ unzip ev3-source.img.zip
+        Archive:  ev3-source.img.zip
+          inflating: ev3-source.img
 
 1.  Make sure that you SD card is **unplugged**. Then run `df`. You should see
     something like this:
@@ -113,11 +115,11 @@ For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to 
         $ sudo dd if=~/Downloads/ev3-source.img of=/dev/sdb bs=4M oflag=direct status=progress
         [sudo] password for user:
 
-5.  When copying the image file has completed, run...
+5.  When copying the image file has completed, run
 
         $ sync
 
-    ... to make sure any cached disk writes have completed. Once `sync` is finished,
+    to make sure any cached disk writes have completed. Once `sync` is finished,
     it is safe to remove the SD card.
 
 Adapted from [the ev3dev website](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/).
@@ -129,6 +131,8 @@ The environment that we have installed in the microSD card is a Linux distributi
 This is what you should see when the EV3 has booted up with the MicroSD card inserted.
 
 ![ev3-boot](https://s3-ap-southeast-1.amazonaws.com/mission-assets/missions/ev3-boot.png)
+
+Tip: the number you see at the top-right of the screen is the battery voltage in volts. A fully charged battery should read somewhere around 8.3 V, and below 6 V, your battery will be running flat soon.
 
 ## 3. Writing and Testing your solutions
 
@@ -153,27 +157,31 @@ If that does not work, try
 ssh robot@192.168.0.1
 ```
 
-You can also use other SSH clients like [PuTTY](http://www.putty.org/).
+If you are on Linux or macOS, you should have an SSH client already installed. Windows 10 includes an SSH client from version 1803 onwards. On older versions of Windows, you can use other SSH clients like [PuTTY](http://www.putty.org/).
 
 #### Troubleshooting
 
-For Mac user, if you are running El Capitan (OS X 10.11) or higher, you might not see ‘CDC Composite Gadget’ in the interfaces list from network configuration. You can try to connect via bluetooth instead. Tutorial can be found [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-bluetooth/).
+For macOS users, if you are running El Capitan (OS X 10.11) or higher, you might not see 'CDC Composite Gadget' in the interfaces list under network configuration. You can try to connect via Bluetooth instead; a tutorial can be found [here](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-bluetooth/).
 
 ### How to write programs
 
-The first thing you need to do after successfully connecting to EV3 is to copy the library files into the system. Download and unzip the library files from [here](https://s3-ap-southeast-1.amazonaws.com/mission-assets/missions/M7_node_modules.zip) and run
+You can write your programs on your computer and then transfer them to the EV3 by
 
 ```bash
-scp -r path/to/your/unzipped/folder robot@ev3dev.local:./
-```
-You can also use other scp clients like [WinSCP](https://winscp.net/eng/download.php).
-
-To run a script that you have written, execute
-```
-source3 path/to/file.js
+scp myprogram.js robot@ev3dev.local
 ```
 
-You should now be able to execute it directly from EV3.
+You can also use other SCP clients like [WinSCP](https://winscp.net/eng/download.php).
+
+Alternatively, you can just use `nano` or `vi` via SSH on the EV3 itself. Be sure to keep frequent backups, though.
+
+To run a program that you have written, execute
+
+```
+source3 myprogram.js
+```
+
+It may take about 10 seconds to load each time you execute the program.
 
 ### Examples
 
@@ -184,11 +192,11 @@ const motorA = ev3_motorA();
 const motorB = ev3_motorB();
 
 if (ev3_connected(motorA)) {
-	display("CONNECTED");
+    display("CONNECTED");
 }
 
 if (ev3_connected(motorB)) {
-	display("CONNECTED B");
+    display("CONNECTED B");
 }
 
 ev3_runForDistance(motorA, 3000, 100);
@@ -200,15 +208,15 @@ ev3_runForDistance(motorB, -2000, 100);
 ```
 const color = ev3_colorSensor();
 if (ev3_reflectedLightIntensity(color) > 20) {
-	// Do something
+    // Do something
 } else {
-	// Do something else
+    // Do something else
 }
 ```
 
 ### Source Language
 
-The language for this mission is Source §3 (including the list and streams library) plus the following functions from `ev3`. You may use the listing below as reference when you are working on this mission:
+The language for this mission is Source §3 (including the list, streams and arrays library), plus the following functions from `ev3`. You may use the listing below as reference when you are working on this mission:
 
 Motors:
 
@@ -249,13 +257,15 @@ Gyro Sensor
 Miscellaneous
 
 - `ev3_pause(time)`: Pauses the program for a specified amount of time in milliseconds.
-- `ev3_runUntil(terminatingCondition, task)`: repeatedly executes `task()` until `terminatingCondition()` is satisfied, note that both of the two arguments are **functions**.
+- `ev3_runUntil(terminatingCondition, task)`: repeatedly executes `task()` until `terminatingCondition()` is satisfied; note that both of the two arguments are **functions**.
 
 Part of the fun is learning how to troubleshoot. If you have difficulties, start by googling your problems. For debugging, you can use the `display` function in your programs. The output of `display` will then appear on your screen.
 
 ## 4. Assessment
 
-Once you have built your robot, you will need to test it to make sure that it works. This mission consists of **four** tasks, which will prepare your team for the climax of this series of assignments: the Sumobot contest! Refer to the Mission on Source Academy for the tasks.
+Once you have built your robot, you will need to test it to make sure that it works. This mission consists of **four** tasks, which will prepare your team for the climax of this series of assignments: the Sumobot contest!
+
+Refer to the Mission on Source Academy for the tasks.
 
 ### Submission
 
