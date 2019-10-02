@@ -18,7 +18,7 @@ In order to complete this project, please follow the steps as follows:
 4. [Assessment](#4-assessment)
 5. [Kit return](#5-kit-return)
 
-## 1. Kit Checkout
+## 1. Kit checkout
 
 Only one robot kit will be loaned to each group. Each robot kit consists of two boxes, one basic set and one extension set.
 
@@ -29,15 +29,15 @@ On Thursday, 3 Oct 2019, instead of Reflection sessions, you will get started on
 * Follow the instructions below to get your robot to move.
 * Post evidence in your Telegram robot group to get Reflection attendance taken by your Avenger. There is no Reflection session meeting on 3 Oct 2019. You can meet your robot team anywhere, including in cyberspace.
 
-## 2. Environment Set Up
+## 2. Environment set up
 
-### Hardware Setup
+### Hardware setup
 
 Instructions for a default robot design are included in the manual, which can be found in the robot kit. Try that out if you don't know where to start. You are, however, encouraged to come up with your own design!
 
 For the mission, it must be a robot that your group has built. Sharing of the same robot for grading, no matter using the same program or different programs, is strictly **NOT** allowed.
 
-#### Installing the ev3dev Image
+#### Installing the ev3dev image
 
 Download the `ev3dev` image from [here (TODO)](#). Then, use an image burner of your choice to install the image onto the microSD card issued. You will require a microSD card reader for this. The instructions for each operating system are as follows:
 
@@ -124,17 +124,17 @@ For macOS users, we recommend [Etcher](https://etcher.io/). Otherwise, refer to 
 
 Adapted from [the ev3dev website](https://www.ev3dev.org/docs/tutorials/writing-sd-card-image-linux-command-line/).
 
-### Software Setup
+### Software setup
 
 The environment that we have installed in the microSD card is a Linux distribution from a project called [ev3dev](http://www.ev3dev.org/). You can find out more about it from [the official website](http://www.ev3dev.org/). Your solutions will be run in Source running on the [NodeJS](https://nodejs.org/) environment running in ev3dev. Your microSD card has already been formatted with the distro that includes `ev3dev-lang-js`, which supports Source §3, including the list and streams library and the `ev3_XXX` functions listed in the Section "Source Language" below.
 
-This is what you should see when the EV3 has booted up with the MicroSD card inserted.
+This is what you should see when the EV3 has booted up with the microSD card inserted.
 
 ![ev3-boot](https://s3-ap-southeast-1.amazonaws.com/mission-assets/missions/ev3-boot.png)
 
 Tip: the number you see at the top-right of the screen is the battery voltage in volts. A fully charged battery should read somewhere around 8.3 V, and below 6 V, your battery will be running flat soon.
 
-## 3. Writing and Testing your solutions
+## 3. Writing and testing your solutions
 
 #### Introduction
 
@@ -214,7 +214,7 @@ if (ev3_reflectedLightIntensity(color) > 20) {
 }
 ```
 
-### Source Language
+### Source language
 
 The language for this mission is Source §3 (including the list, streams and arrays library), plus the following functions from `ev3`. You may use the listing below as reference when you are working on this mission:
 
@@ -230,7 +230,7 @@ Motors:
 
 Note: `ev3_runForDistance` and `ev3_runForTime` work by sending instructions to the motors. They will return almost immediately, without waiting for the motor to actually run for the specified time or distance. If you wish to wait, use `ev3_pause`, documented below.
 
-Color sensor:
+Color sensor
 
 - `ev3_colorSensor()`: returns the connected color sensor.
 - `ev3_colorSensorRed(colorSensor)`: returns the red value read from the `colorSensor` which is a number within the range of 0 to 1020.
@@ -238,18 +238,18 @@ Color sensor:
 - `ev3_colorSensorBlue(colorSensor)`: returns the blue value read from the `colorSensor` which is a number within the range of 0 to 1020.
 - `ev3_reflectedLightIntensity(colorSensor)`: return the percentage of the reflected light intensity.
 
-Touch Sensor
+Touch sensor
 
 - `ev3_touchSensor1()`: returns the touch sensor connected to the port 1.
 - `ev3_touchSensor2()`: returns the touch sensor connected to the port 2.
 - `ev3_touchSensorPressed(touchSensor)`: returns a value based on the amount of pressure detected by the touch sensor.
 
-Ultrasonic Sensor
+Ultrasonic sensor
 
 - `ev3_ultrasonicSensor()`: returns the connected ultrasonic sensor.
 - `ev3_ultrasonicSensorDistance(ultrasonicSensor)`: returns the distance between the sensor and an object in centimeters (cm).
 
-Gyro Sensor
+Gyro sensor
 
 - `ev3_gyroSensor()`: returns the connected gyro sensor.
 - `ev3_gyroSensorRate(gyroSensor)`: Returns the value of the gyro sensor.
